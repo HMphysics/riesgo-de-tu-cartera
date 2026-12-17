@@ -307,13 +307,14 @@ function render(){
 
   let tag,col,h,p;
   const ten=Math.round(rsC*10);
+  const cnt=n=>n>=10?'prácticamente todos':'unos '+n;
   if(w===0){tag='Solo bonos';col='bd';h='Todo el riesgo es de los bonos.';p='No hay bolsa en la cartera: lo que se mueva, lo moverán los bonos.';}
   else if(w===1){tag='Solo bolsa';col='eq';h='Todo el riesgo es de la bolsa.';p='Sin bonos, la cartera se mueve exactamente como la bolsa.';}
   else if(rs>1.005){tag='Los bonos restan riesgo';col='bd';h='Los bonos se mueven al revés que la bolsa y amortiguan los sustos.';p='Con esta correlación la bolsa pone todo el riesgo y los bonos lo reducen. Es lo que pasa en las crisis en que los bonos suben; no siempre ocurre.';}
-  else if(rsC>=0.8){tag='Repartida solo en apariencia';col='eq';h='Aunque el dinero esté repartido, la cartera se mueve casi como la bolsa.';p='De cada 10 € que se mueve tu cartera, unos '+ten+' los mueve la bolsa.';}
-  else if(rsC>=0.6){tag='Más bolsa de lo que parece';col='eq';h='La bolsa manda en tu cartera, aunque los bonos ya pesan algo.';p='De cada 10 € que se mueve tu cartera, unos '+ten+' los mueve la bolsa.';}
+  else if(rsC>=0.8){tag='Repartida solo en apariencia';col='eq';h='Aunque el dinero esté repartido, la cartera se mueve casi como la bolsa.';p='De cada 10 € que se mueve tu cartera, '+cnt(ten)+' los mueve la bolsa.';}
+  else if(rsC>=0.6){tag='Más bolsa de lo que parece';col='eq';h='La bolsa manda en tu cartera, aunque los bonos ya pesan algo.';p='De cada 10 € que se mueve tu cartera, '+cnt(ten)+' los mueve la bolsa.';}
   else if(rsC>=0.4){tag='Riesgo repartido';col='ok';h='Bolsa y bonos aportan un riesgo parecido.';p='De cada 10 € que se mueve tu cartera, unos '+ten+' los mueve la bolsa y '+(10-ten)+' los bonos.';}
-  else{tag='Mandan los bonos';col='bd';h='La mayor parte del riesgo viene de los bonos.';p='De cada 10 € que se mueve tu cartera, unos '+(10-ten)+' los mueven los bonos.';}
+  else{tag='Mandan los bonos';col='bd';h='La mayor parte del riesgo viene de los bonos.';p='De cada 10 € que se mueve tu cartera, '+cnt(10-ten)+' los mueven los bonos.';}
   const vt=$('vtag');vt.textContent=tag;vt.style.color='var(--'+col+')';vt.style.background='color-mix(in srgb,var(--'+col+') 14%,transparent)';
   $('vh').textContent=h;$('vp').textContent=p;
 
