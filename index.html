@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Tu cartera está repartida? · Riesgo de bolsa y bonos</title>
+<meta name="description" content="Elige cuánto tienes en bolsa y en bonos y mira de dónde viene de verdad el riesgo de tu cartera. De la entrevista con Patricia Malagón en Trabajatudinero.">
+<meta property="og:title" content="Tu cartera 60/40 parece repartida… ¿lo está?">
+<meta property="og:description" content="Mira de dónde viene de verdad el riesgo de tu cartera y cómo quedaría repartiendo por riesgo. De la entrevista con Patricia Malagón en Trabajatudinero.">
+<meta property="og:image" content="https://hmphysics.github.io/riesgo-de-tu-cartera/assets/og.png">
+<meta property="og:url" content="https://hmphysics.github.io/riesgo-de-tu-cartera/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B1420;--card:#122033;--soft:#18293F;--line:#2A3C55;--rule:#1E2E44;--head:#F4F8FC;--text:#C4D3E2;--muted:#8FA2B6;--eq:#F5B35B;--bd:#7DB8F0;--bad:#F08A8A;--ok:#6FCF97;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:radial-gradient(1200px 600px at 80% -10%,#16304F 0%,transparent 60%),var(--bg);color:var(--text);font:17px/1.55 'Inter',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+a{color:var(--bd)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--head);letter-spacing:-.02em}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bd);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+header img{height:30px;display:block}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(24,41,63,.7);color:var(--head);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.pill:hover{border-color:var(--bd)}
+.pill i{width:0;height:0;border-left:8px solid var(--bad);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.hero{padding:30px 20px 28px}
+.hero>*{max-width:840px}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--eq);letter-spacing:.02em;margin-bottom:12px}
+.eyebrow a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(245,179,91,.45)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800}
+.hero h1 span{color:var(--eq)}
+.hero p{margin-top:14px;font-size:19px;max-width:700px}
+
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+.card{background:linear-gradient(180deg,rgba(24,41,63,.85),rgba(18,32,51,.92));border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 50px -30px rgba(0,0,0,.7)}
+.card h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:15px;margin-bottom:16px}
+.step{display:inline-flex;width:26px;height:26px;border-radius:13px;background:var(--soft);border:1px solid var(--line);color:var(--eq);font-size:14px;font-weight:700;align-items:center;justify-content:center;margin-right:10px;vertical-align:2px}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.preset{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.preset:hover,.preset.on{border-color:var(--eq)}
+.preset b{display:block;color:var(--head);font-size:14px}
+.preset span{font-size:13px;color:var(--muted);font-family:var(--mono)}
+.sep{height:1px;background:var(--rule);margin:22px 0}
+.sl{margin-top:16px}
+.sl:first-of-type{margin-top:0}
+.sl .top{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:10px;align-items:baseline;font-size:15px}
+.sl .top b{color:var(--head);font-family:var(--mono);font-weight:500;white-space:nowrap}
+.sl p{font-size:13px;color:var(--muted);margin-top:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;margin-top:12px;background:linear-gradient(to right,var(--eq) var(--v,50%),var(--line) var(--v,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--head);border:4px solid var(--eq);box-shadow:0 0 0 4px rgba(245,179,91,.15)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--head);border:4px solid var(--eq)}
+#ws{background:linear-gradient(to right,var(--eq) var(--v,50%),var(--bd) var(--v,50%))}
+.amt{margin-top:18px}
+.amt label{font-size:15px;display:block;margin-bottom:6px}
+.amt .box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.amt input{flex:1;background:none;border:0;padding:12px 0;font-size:20px;font-family:var(--mono);color:var(--head);outline:none;width:100%}
+.amt .box:focus-within{border-color:var(--eq)}
+.amt .box span{color:var(--muted);font-size:20px}
+
+.bars{display:grid;gap:10px;margin:4px 0 18px}
+.brow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
+.brow>span{font-size:14px;color:var(--muted)}
+.sbar{display:flex;height:40px;border-radius:12px;overflow:hidden;background:var(--soft)}
+.sbar div{display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;transition:width .5s ease}
+.sbar .e{background:var(--eq);color:#0B1420}
+.sbar .b{background:var(--bd);color:#0B1420;flex:1}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big b{font-size:56px;line-height:1;color:var(--head);font-weight:800;letter-spacing:-.03em}
+.big b small{font-size:26px;color:var(--muted);font-weight:600}
+.big span{font-size:16px;color:var(--muted)}
+.vtag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;margin:14px 0 8px}
+.res h3{font-size:21px;line-height:1.25;font-weight:700}
+.res p{margin-top:8px;font-size:15px}
+.dotsbox{margin-top:20px}
+.dotshead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:10px}
+.dotshead i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px;vertical-align:0}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--bd);transition:background .35s}
+.dot.e{background:var(--eq)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats div{padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.stats b{display:block;font-size:21px;font-family:var(--mono);font-weight:500;color:var(--head);margin-top:2px}
+
+.par{margin-top:20px}
+.par .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.par h2{font-size:26px}
+.rule{margin-top:10px;font-size:16px}
+.rule b{color:var(--head)}
+.share{font-size:15px;color:var(--muted)}
+.share b{display:block;font-size:52px;line-height:1.05;color:var(--head);font-weight:800;letter-spacing:-.03em}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.split div{font-size:14px;color:var(--muted)}
+.split b{display:block;font-size:22px;color:var(--head);font-family:var(--mono);font-weight:500}
+.cmp{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.fine{font-size:13px;color:var(--muted);margin-top:10px}
+
+.how{margin-top:20px;margin-bottom:40px}
+.how .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.how h2{font-size:20px;margin-bottom:10px}
+.terms{display:grid;gap:8px}
+.terms div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.terms div span:last-child{font-family:var(--mono);color:var(--head)}
+.terms .e{border-color:rgba(245,179,91,.5)}
+.terms .b{border-color:rgba(125,184,240,.5)}
+.how p{font-size:15px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--rule)}
+th{color:var(--muted);font-weight:500;font-size:13px}
+td:not(:first-child),th:not(:first-child){text-align:right;font-family:var(--mono)}
+th:not(:first-child){font-family:inherit}
+tr.me td{color:var(--head)}
+
+footer{border-top:1px solid var(--rule);padding:32px 0 48px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer img{height:26px}
+footer .l{max-width:640px}
+footer .l p{margin-top:10px}
+footer .r{display:flex;flex-direction:column;gap:6px}
+@media (max-width:860px){
+  .tool,.par .grid,.how .grid{grid-template-columns:minmax(0,1fr)}
+  .card{padding:20px;border-radius:16px}
+  .dots{gap:4px}
+  .big b{font-size:46px}
+  .share b{font-size:44px}
+  header .pill{font-size:13px;padding:8px 12px}
+}
+@media (max-width:420px){.stats{grid-template-columns:minmax(0,1fr)}.preset{padding:9px 10px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="https://www.omaquant.com" target="_blank" rel="noopener"><img src="assets/oma-logo.svg" alt="OMA by Marot"></a>
+  <a class="pill" href="https://www.youtube.com/@Trabajatudinero_1" target="_blank" rel="noopener"><i></i>Canal Trabajatudinero</a>
+</div></header>
+
+<div class="wrap hero">
+  <p class="eyebrow">De la entrevista con Patricia Malagón en <a href="https://www.youtube.com/@Trabajatudinero_1" target="_blank" rel="noopener">Trabajatudinero</a></p>
+  <h1>Tu cartera 60/40 parece <span>repartida</span>… ¿lo está?</h1>
+  <p>Elige cuánto tienes en bolsa y cuánto en bonos y te decimos de dónde viene de verdad el riesgo, cuánto podría caer en un mal año y cómo quedaría si repartes por riesgo en vez de por dinero.</p>
+</div>
+
+<div class="wrap tool">
+  <div class="card">
+    <h2><span class="step">1</span>Tu cartera</h2>
+    <p class="sub">Mueve la barra o elige un ejemplo.</p>
+    <div class="sl">
+      <div class="top"><label for="ws">En bolsa</label><b><span id="wsV"></span> bolsa · <span id="wbV"></span> bonos</b></div>
+      <input type="range" id="ws" min="0" max="100" step="5" value="60">
+    </div>
+    <div class="presets">
+      <button class="preset" data-w="30"><b>Prudente</b><span>30 / 70</span></button>
+      <button class="preset" data-w="60"><b>Clásica</b><span>60 / 40</span></button>
+      <button class="preset" data-w="80"><b>Atrevida</b><span>80 / 20</span></button>
+    </div>
+    <div class="amt">
+      <label for="amt">Dinero invertido</label>
+      <div class="box"><input type="text" inputmode="numeric" id="amt" value="10.000" aria-label="Dinero invertido en euros"><span>€</span></div>
+    </div>
+    <div class="sep"></div>
+    <h2><span class="step">2</span>Lo que suponemos</h2>
+    <p class="sub">Vienen con los valores de la entrevista. Muévelos si piensas distinto.</p>
+    <div class="sl">
+      <div class="top"><label for="ss">Cuánto se mueve la bolsa en un año</label><b><span id="ssV"></span></b></div>
+      <input type="range" id="ss" min="8" max="30" step="1" value="16">
+      <p>Un índice mundial de acciones suele moverse entre un 15 y un 20 % al año.</p>
+    </div>
+    <div class="sl">
+      <div class="top"><label for="sb">Cuánto se mueven los bonos</label><b><span id="sbV"></span></b></div>
+      <input type="range" id="sb" min="2" max="15" step="1" value="6">
+      <p>Un fondo de bonos de gobierno a medio plazo se mueve bastante menos: entre un 4 y un 8 %.</p>
+    </div>
+    <div class="sl">
+      <div class="top"><label for="rho">Cuánto se mueven juntos</label><b><span id="rhoV"></span></b></div>
+      <input type="range" id="rho" min="-0.6" max="0.8" step="0.05" value="0.2">
+      <p>Por encima de 0 tienden a caer a la vez, como en 2022. Por debajo, los bonos suben cuando cae la bolsa, como en 2008.</p>
+    </div>
+  </div>
+
+  <div class="card res">
+    <h2><span class="step">3</span>¿De dónde viene el riesgo?</h2>
+    <p class="sub" id="mixTxt"></p>
+    <div class="bars">
+      <div class="brow"><span>Dinero</span><div class="sbar"><div class="e" id="cE"></div><div class="b" id="cB"></div></div></div>
+      <div class="brow"><span>Riesgo</span><div class="sbar"><div class="e" id="rE"></div><div class="b" id="rB"></div></div></div>
+    </div>
+    <div class="big"><b id="rsV"></b><span>del riesgo viene de la bolsa</span></div>
+    <span class="vtag" id="vtag"></span>
+    <h3 id="vh"></h3>
+    <p id="vp"></p>
+    <div class="dotsbox">
+      <div class="dotshead"><span>Si tu cartera tuviera 100 sustos</span><span><i style="background:var(--eq)"></i><span id="nE"></span> de la bolsa &nbsp; <i style="background:var(--bd)"></i><span id="nB"></span> de los bonos</span></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="stats">
+      <div>Lo que se mueve en un año normal<b id="volV"></b></div>
+      <div>Un mal año, de los de 1 cada 20<b id="badV" style="color:var(--bad)"></b></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap par">
+  <div class="card">
+    <div class="grid">
+      <div>
+        <h2><span class="step">4</span>¿Y si repartes por riesgo?</h2>
+        <p class="rule">Repartir por riesgo es <b>dar a cada parte el mismo peso en los sustos, no en el dinero.</b> Con bolsa y bonos sale una cuenta sencilla: pon en cada uno en proporción inversa a lo que se mueve.</p>
+        <p class="rule" id="parTxt"></p>
+        <p class="fine">Ojo: menos riesgo suele traer también menos rentabilidad esperada. Los fondos que reparten por riesgo y buscan la rentabilidad de una 60/40 usan apalancamiento, y eso no es para todo el mundo. Lo útil para un particular es saber qué parte de su cartera manda de verdad y decidirlo a conciencia.</p>
+      </div>
+      <div>
+        <div class="share">En bolsa, repartiendo por riesgo<b id="pwV"></b></div>
+        <div class="bars" style="margin-top:14px">
+          <div class="brow"><span>Dinero</span><div class="sbar"><div class="e" id="pcE"></div><div class="b" id="pcB"></div></div></div>
+          <div class="brow"><span>Riesgo</span><div class="sbar"><div class="e" style="width:50%">50 %</div><div class="b">50 %</div></div></div>
+        </div>
+        <div class="split">
+          <div>En bolsa<b id="pE"></b></div>
+          <div>En bonos<b id="pB"></b></div>
+        </div>
+        <div class="cmp">
+          <table>
+            <thead><tr><th></th><th>Tu cartera</th><th>Por riesgo</th></tr></thead>
+            <tbody id="cmp"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap how">
+  <div class="card">
+    <div class="grid">
+      <div>
+        <h2>Cómo sale la cuenta</h2>
+        <div class="terms" id="terms"></div>
+        <p id="pocket"></p>
+      </div>
+      <div>
+        <h2>Si bolsa y bonos se portan distinto</h2>
+        <table>
+          <thead><tr><th>Escenario</th><th>Juntos</th><th>Al año</th><th>Mal año</th></tr></thead>
+          <tbody id="sens"></tbody>
+        </table>
+        <p class="fine">Con los bonos protegiendo, la cartera se mueve menos; si caen a la vez que la bolsa, se mueve más. «Mal año»: una caída de 1,65 veces el movimiento normal. Si los rendimientos siguieran una campana pasaría 1 año de cada 20; en la realidad las caídas fuertes son algo más frecuentes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div class="l">
+    <img src="assets/oma-logo.svg" alt="OMA by Marot">
+    <p>Herramienta de la entrevista de Patricia Malagón a Héctor Melchor Alaiz, analista cuantitativo y cofundador y COO de OMA Quant, en el canal de YouTube Trabajatudinero.</p>
+    <p>Contenido educativo. No es asesoramiento de inversión ni una recomendación personalizada de comprar o vender. Las volatilidades y la correlación son supuestos de ejemplo, no previsiones. Las rentabilidades pasadas no garantizan resultados futuros.</p>
+  </div>
+  <div class="r">
+    <a href="https://www.youtube.com/@Trabajatudinero_1" target="_blank" rel="noopener">Trabajatudinero en YouTube</a>
+    <a href="https://www.youtube.com/@QuantHastaQueTeAburras" target="_blank" rel="noopener">Quant Hasta Que Te Aburras</a>
+    <a href="https://hmphysics.github.io/suerte-o-habilidad/" target="_blank" rel="noopener">Otra herramienta: ¿Suerte o habilidad?</a>
+    <a href="https://www.omaquant.com" target="_blank" rel="noopener">omaquant.com</a>
+    <a href="https://substack.com/@hmaquant" target="_blank" rel="noopener">Substack · @hmaquant</a>
+    <a href="https://www.linkedin.com/in/quanthector" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const nf=(x,d=0)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(x,d=0)=>nf(x*100,d)+'\u00a0%';
+const eur=x=>nf(Math.round(x))+'\u00a0€';
+const Z=1.645;
+let S={ws:60,ss:16,sb:6,rho:0.2,amt:10000};
+
+function calc(w,ss,sb,rho){
+  const a=w*w*ss*ss,b=(1-w)*(1-w)*sb*sb,c=2*w*(1-w)*rho*ss*sb,v=a+b+c,vol=Math.sqrt(Math.max(v,0));
+  const rs=v>0?(a+c/2)/v:(w>0?1:0);
+  return {a,b,c,v,vol,rs};
+}
+function paint(el){el.style.setProperty('--v',((el.value-el.min)/(el.max-el.min)*100)+'%');}
+function lab(name,x){return x>=0.34?name+' '+pc(x):(x>=0.13?pc(x):'');}
+function setBar(e,b,x){const xe=Math.min(1,Math.max(0,x));e.style.width=(xe*100)+'%';e.textContent=lab('Bolsa',xe);b.textContent=lab('Bonos',1-xe);}
+function rsTxt(rs){return rs>1.005?'>\u00a0100\u00a0%':pc(Math.min(rs,1));}
+
+function render(){
+  const w=S.ws/100,ss=S.ss/100,sb=S.sb/100,rho=S.rho,amt=S.amt;
+  ['ws','ss','sb','rho'].forEach(id=>{$(id).value=S[id];paint($(id));});
+  $('wsV').textContent=pc(w);$('wbV').textContent=pc(1-w);
+  $('ssV').textContent=pc(ss);$('sbV').textContent=pc(sb);$('rhoV').textContent=nf(rho,2);
+  document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('on',+b.dataset.w===S.ws));
+
+  const r=calc(w,ss,sb,rho),rs=r.rs,rsC=Math.min(1,Math.max(0,rs));
+  $('mixTxt').textContent=pc(w)+' del dinero en bolsa y '+pc(1-w)+' en bonos.';
+  setBar($('cE'),$('cB'),w);setBar($('rE'),$('rB'),rsC);
+  $('rsV').innerHTML=rs>1.005?'+100<small> %</small>':nf(rsC*100)+'<small> %</small>';
+
+  let tag,col,h,p;
+  const ten=Math.round(rsC*10);
+  if(w===0){tag='Solo bonos';col='bd';h='Todo el riesgo es de los bonos.';p='No hay bolsa en la cartera: lo que se mueva, lo moverán los bonos.';}
+  else if(w===1){tag='Solo bolsa';col='eq';h='Todo el riesgo es de la bolsa.';p='Sin bonos, la cartera se mueve exactamente como la bolsa.';}
+  else if(rs>1.005){tag='Los bonos restan riesgo';col='bd';h='Los bonos se mueven al revés que la bolsa y amortiguan los sustos.';p='Con esta correlación la bolsa pone todo el riesgo y los bonos lo reducen. Es lo que pasa en las crisis en que los bonos suben; no siempre ocurre.';}
+  else if(rsC>=0.8){tag='Repartida solo en apariencia';col='eq';h='Aunque el dinero esté repartido, la cartera se mueve casi como la bolsa.';p='De cada 10 € que se mueve tu cartera, unos '+ten+' los mueve la bolsa.';}
+  else if(rsC>=0.6){tag='Más bolsa de lo que parece';col='eq';h='La bolsa manda en tu cartera, aunque los bonos ya pesan algo.';p='De cada 10 € que se mueve tu cartera, unos '+ten+' los mueve la bolsa.';}
+  else if(rsC>=0.4){tag='Riesgo repartido';col='ok';h='Bolsa y bonos aportan un riesgo parecido.';p='De cada 10 € que se mueve tu cartera, unos '+ten+' los mueve la bolsa y '+(10-ten)+' los bonos.';}
+  else{tag='Mandan los bonos';col='bd';h='La mayor parte del riesgo viene de los bonos.';p='De cada 10 € que se mueve tu cartera, unos '+(10-ten)+' los mueven los bonos.';}
+  const vt=$('vtag');vt.textContent=tag;vt.style.color='var(--'+col+')';vt.style.background='color-mix(in srgb,var(--'+col+') 14%,transparent)';
+  $('vh').textContent=h;$('vp').textContent=p;
+
+  const ne=Math.round(rsC*100);
+  $('dots').innerHTML=Array.from({length:100},(_,i)=>'<span class="dot'+(i<ne?' e':'')+'"></span>').join('');
+  $('nE').textContent=ne;$('nB').textContent=100-ne;
+  $('volV').textContent='±'+pc(r.vol,1)+' · '+eur(amt*r.vol);
+  $('badV').textContent='−'+eur(amt*Z*r.vol);
+
+  // reparto por riesgo
+  const pw=sb/(ss+sb),pr=calc(pw,ss,sb,rho);
+  $('pwV').textContent=pc(pw);
+  setBar($('pcE'),$('pcB'),pw);
+  $('pE').textContent=eur(amt*pw);$('pB').textContent=eur(amt*(1-pw));
+  const k=ss/sb;
+  $('parTxt').textContent='La bolsa se mueve un '+pc(ss)+' y los bonos un '+pc(sb)+': '+nf(k,1)+' veces más. Así que por cada euro en bolsa pones '+nf(k,1)+' en bonos: '+pc(pw)+' en bolsa y '+pc(1-pw)+' en bonos.';
+  $('cmp').innerHTML=[
+    ['Dinero en bolsa',pc(w),pc(pw)],
+    ['Riesgo de la bolsa',rsTxt(rs),'50\u00a0%'],
+    ['Se mueve en un año normal','±'+pc(r.vol,1),'±'+pc(pr.vol,1)],
+    ['Un mal año','−'+eur(amt*Z*r.vol),'−'+eur(amt*Z*pr.vol)]
+  ].map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>').join('');
+
+  // cuenta
+  const S2=x=>nf(x*1e4,1);
+  $('terms').innerHTML=
+    '<div class="e"><span>Bolsa sola: '+nf(w,2)+'² × '+nf(ss*100)+'²</span><span>'+S2(r.a)+'</span></div>'+
+    '<div class="b"><span>Bonos solos: '+nf(1-w,2)+'² × '+nf(sb*100)+'²</span><span>'+S2(r.b)+'</span></div>'+
+    '<div><span>Lo que comparten: 2 × '+nf(w,2)+' × '+nf(1-w,2)+' × '+nf(rho,2)+' × '+nf(ss*100)+' × '+nf(sb*100)+'</span><span>'+S2(r.c)+'</span></div>'+
+    '<div><span>Total</span><span>'+S2(r.v)+'</span></div>';
+  $('pocket').textContent='La raíz del total es lo que se mueve la cartera en un año: √'+S2(r.v)+' = '+pc(r.vol,1)+'. A la bolsa le toca lo suyo más la mitad de lo que comparten: '+S2(r.a)+' + '+S2(r.c/2)+' = '+S2(r.a+r.c/2)+' de '+S2(r.v)+', '+rsTxt(rs)+' del riesgo.';
+
+  const rows=[['Los bonos protegen, como en 2008',-0.3,0],['Como arriba',rho,1],['Caen a la vez, como en 2022',0.6,0]];
+  $('sens').innerHTML=rows.map(x=>{const q=calc(w,ss,sb,x[1]);return '<tr'+(x[2]?' class="me"':'')+'><td>'+x[0]+'</td><td>'+nf(x[1],2)+'</td><td>±'+pc(q.vol,1)+'</td><td>−'+eur(amt*Z*q.vol)+'</td></tr>';}).join('');
+}
+
+['ws','ss','sb','rho'].forEach(id=>$(id).addEventListener('input',e=>{S[id]=+e.target.value;render();}));
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{S.ws=+b.dataset.w;render();});
+$('amt').addEventListener('input',e=>{S.amt=+e.target.value.replace(/\D/g,'');render();});
+$('amt').addEventListener('blur',e=>{e.target.value=nf(S.amt);});
+render();
+}
+</script>
+</body>
+</html>
